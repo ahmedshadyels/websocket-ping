@@ -17,7 +17,7 @@ On a Linux host with Git, Docker Engine, and Docker Compose, point each hostname
 Replace the example hostnames and run this one line from the directory where you want the project installed.
 
 ```sh
-git clone git@github.com:ahmedshadyels/websocket-ping.git && cd websocket-ping && printf '%s\n' 'PING_DOMAINS=ping-lon.example.com,ping-uk.example.net' > .env && docker compose up -d --build --wait
+git clone git@github.com:ahmedshadyels/websocket-ping.git && cd websocket-ping && printf '%s\n' 'PING_DOMAINS="ping-lon.example.com ping-uk.example.net"' > .env && docker compose up -d --build --wait
 ```
 
 Caddy listens on the host's public interfaces, obtains and renews certificates automatically, and redirects HTTP requests for configured hostnames to HTTPS. The `caddy_data` volume preserves certificates and keys across container restarts and replacements. Keep it when updating or restarting the stack. [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https) · [Caddy Docker image](https://hub.docker.com/_/caddy)
@@ -26,7 +26,7 @@ Once Caddy has issued the certificates, `curl -i https://ping-lon.example.com/pi
 
 ## Add or change domains
 
-Point each new hostname at this server, then update the comma-separated `PING_DOMAINS` value in `.env` and run `docker compose up -d --wait`. Every listed hostname serves the same `/ws`, `/ping`, `/`, and `/healthz` endpoints. For multiple regions, point each region's hostname at its own server. Configure any proxy or CDN in the path to bypass caching for `/ping` and `/`.
+Point each new hostname at this server, then update the space-separated `PING_DOMAINS` value in `.env` and run `docker compose up -d --wait`. Every listed hostname serves the same `/ws`, `/ping`, `/`, and `/healthz` endpoints. For multiple regions, point each region's hostname at its own server. Configure any proxy or CDN in the path to bypass caching for `/ping` and `/`.
 
 With `PING_DOMAINS` empty, the service is available at `http://SERVER_IP/ping` and `ws://SERVER_IP/ws`. Use hostnames with HTTPS for an HTTPS website. [WebSocket browser guidance](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications) · [Mixed content](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content)
 
